@@ -10,35 +10,30 @@
   abre.addEventListener('click', () => { const a = abre.getAttribute('aria-expanded') !== 'true'; abre.setAttribute('aria-expanded', a); menu.classList.toggle('aberto', a); });
   $$('a', menu).forEach(a => a.addEventListener('click', () => { abre.setAttribute('aria-expanded', 'false'); menu.classList.remove('aberto'); }));
 
-  /* ---------- hero: o ripado que se abre como veneziana ---------- */
-  const parede = $('.parede'), ripas = $('.ripas'), amb = $('.amb'), led = $('.led'), leg = $('.legenda');
+  /* ---------- hero: o ripado se abre em duas folhas de correr que entram na parede ---------- */
+  const parede = $('.parede'), vao = $('.vao'), amb = $('.amb'), led = $('.led'), leg = $('.legenda');
   const AMBS = window.AMB || [];
-  const largo = () => innerWidth >= 900;
-  AMBS.forEach((a, i) => { const im = new Image(); im.src = `img/hero/${a.id}${largo() ? '-l' : ''}.webp`; im.alt = ''; im.decoding = 'async'; if (i === 0) im.className = 'ativa'; amb.appendChild(im); });
+  const largo = () => innerWidth >= 900 || (innerWidth > innerHeight && innerWidth >= 560);
+  let modoL = largo();
+  AMBS.forEach((a, i) => { const im = new Image(); im.src = `img/hero/${a.id}${modoL ? '-l' : ''}.webp`; im.alt = ''; im.decoding = 'async'; if (i === 0) im.className = 'ativa'; amb.appendChild(im); });
   const imgs = $$('img', amb);
+  vao.insertAdjacentHTML('beforeend', '<i class="fresta"></i><div class="folha folha-e"></div><div class="folha folha-d"></div>');
 
   function medir() {
     const W = parede.clientWidth, H = parede.clientHeight;
+    if (!W || !H) return;
     const L = largo();
-    imgs.forEach((im, i) => { const src = `img/hero/${AMBS[i].id}${L ? '-l' : ''}.webp`; if (!im.src.endsWith(src)) im.src = src; });
+    if (L !== modoL) { modoL = L; imgs.forEach((im, i) => { im.src = `img/hero/${AMBS[i].id}${L ? '-l' : ''}.webp`; }); }
     let dw, dh;
     if (L) { dh = H * .84; dw = dh * 1.5; if (dw > W * .74) { dw = W * .74; dh = dw / 1.5; } }
     else { dw = W * .8; dh = dw * 1.5; if (dh > H * .86) { dh = H * .86; dw = dh / 1.5; } }
-    const N = Math.max(5, Math.round(dw / (L ? 46 : 32))), rip = Math.round(dw / N * 100) / 100;
+    let N = Math.max(6, Math.round(dw / (L ? 46 : 32))); if (N % 2) N++;
+    const rip = Math.round(dw / N * 100) / 100;
     dw = rip * N; dh = Math.round(dh);
     const dl = Math.round(W / 2 - dw / 2), dt = Math.round(Math.max(H * .1, (H - dh) / 2));
-    const ox = dl % rip, t2 = Math.max(2, rip * .07);
+    const ox = ((dl % rip) + rip) % rip;
     const st = parede.style;
-    [['--rip', rip], ['--dw', dw], ['--dh', dh], ['--dl', dl], ['--dt', dt], ['--ox', ox], ['--ph', H], ['--t2', t2]].forEach(([k, v]) => st.setProperty(k, v + 'px'));
-    if (ripas.children.length !== N) {
-      const meio = (N - 1) / 2, maxd = Math.ceil(meio);
-      ripas.innerHTML = Array.from({ length: N }, (_, i) => { const d = Math.abs(i - meio);
-        return `<div class="ripa" style="--do:${Math.round(d * 55)}ms;--dc:${Math.round((maxd - d) * 45)}ms"><div class="gira"><i class="rf"></i><i class="rb"></i><i class="re"></i><i class="re2"></i></div></div>`; }).join('');
-    }
-    const gap = t2 * 2 + 2, meio2 = (N - 1) / 2;
-    [...ripas.children].forEach((r, i) => { r.style.left = (i * rip) + 'px'; r.style.setProperty('--sx', (i * rip) + 'px');
-      const c0 = i * rip + rip / 2, alvo = i <= meio2 ? gap / 2 + i * gap : dw - gap / 2 - (N - 1 - i) * gap;
-      r.style.setProperty('--tx', (alvo - c0).toFixed(1) + 'px'); });
+    [['--rip', rip], ['--dw', dw], ['--dh', dh], ['--dl', dl], ['--dt', dt], ['--ox', ox], ['--ph', H]].forEach(([k, v]) => st.setProperty(k, v + 'px'));
   }
   medir();
   let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(medir, 80); });
