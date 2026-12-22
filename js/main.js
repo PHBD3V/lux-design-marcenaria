@@ -9,6 +9,7 @@
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
   abre.addEventListener('click', () => { const a = abre.getAttribute('aria-expanded') !== 'true'; abre.setAttribute('aria-expanded', a); menu.classList.toggle('aberto', a); });
   $$('a', menu).forEach(a => a.addEventListener('click', () => { abre.setAttribute('aria-expanded', 'false'); menu.classList.remove('aberto'); }));
+  $('.marca').addEventListener('click', e => { e.preventDefault(); abre.setAttribute('aria-expanded', 'false'); menu.classList.remove('aberto'); scrollTo({ top: 0, behavior: calmo ? 'auto' : 'smooth' }); history.replaceState(null, '', location.pathname); });
 
   /* ---------- hero: o ripado se abre em duas folhas de correr que entram na parede ---------- */
   const parede = $('.parede'), vao = $('.vao'), amb = $('.amb'), led = $('.led'), leg = $('.legenda');
