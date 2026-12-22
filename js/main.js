@@ -10,8 +10,8 @@
   abre.addEventListener('click', () => { const a = abre.getAttribute('aria-expanded') !== 'true'; abre.setAttribute('aria-expanded', a); menu.classList.toggle('aberto', a); });
   $$('a', menu).forEach(a => a.addEventListener('click', () => { abre.setAttribute('aria-expanded', 'false'); menu.classList.remove('aberto'); }));
 
-  /* ---------- hero: a porta pivotante escondida no ripado ---------- */
-  const parede = $('.parede'), porta = $('.porta'), amb = $('.amb'), led = $('.led'), leg = $('.legenda');
+  /* ---------- hero: o ripado que se abre como veneziana ---------- */
+  const parede = $('.parede'), ripas = $('.ripas'), amb = $('.amb'), led = $('.led'), leg = $('.legenda');
   const AMBS = window.AMB || [];
   const largo = () => innerWidth >= 900;
   AMBS.forEach((a, i) => { const im = new Image(); im.src = `img/hero/${a.id}${largo() ? '-l' : ''}.webp`; im.alt = ''; im.decoding = 'async'; if (i === 0) im.className = 'ativa'; amb.appendChild(im); });
@@ -19,25 +19,32 @@
 
   function medir() {
     const W = parede.clientWidth, H = parede.clientHeight;
-    const L = largo(), k = L ? 4 / 3 : 1.5;
+    const L = largo();
     imgs.forEach((im, i) => { const src = `img/hero/${AMBS[i].id}${L ? '-l' : ''}.webp`; if (!im.src.endsWith(src)) im.src = src; });
-    let dh = Math.round(H * .9), dw = dh / k;
-    const max = W * (W < 640 ? .64 : .52);
-    if (dw > max) { dw = max; dh = Math.round(dw * k); }
-    const N = L ? 9 : 7, rip = dw / N;
-    dw = Math.round(rip * N);
-    const dl = Math.round(W / 2 - dw / 2), dt = H - dh;
-    const ox = dl % rip;
+    let dw, dh;
+    if (L) { dh = H * .84; dw = dh * 1.5; if (dw > W * .74) { dw = W * .74; dh = dw / 1.5; } }
+    else { dw = W * .8; dh = dw * 1.5; if (dh > H * .86) { dh = H * .86; dw = dh / 1.5; } }
+    const N = Math.max(5, Math.round(dw / (L ? 46 : 32))), rip = Math.round(dw / N * 100) / 100;
+    dw = rip * N; dh = Math.round(dh);
+    const dl = Math.round(W / 2 - dw / 2), dt = Math.round(Math.max(H * .1, (H - dh) / 2));
+    const ox = dl % rip, t2 = Math.max(2, rip * .07);
     const st = parede.style;
-    st.setProperty('--rip', rip + 'px'); st.setProperty('--dw', dw + 'px'); st.setProperty('--dh', dh + 'px');
-    st.setProperty('--dl', dl + 'px'); st.setProperty('--dt', dt + 'px'); st.setProperty('--ox', ox + 'px'); st.setProperty('--ph', H + 'px');
+    [['--rip', rip], ['--dw', dw], ['--dh', dh], ['--dl', dl], ['--dt', dt], ['--ox', ox], ['--ph', H], ['--t2', t2]].forEach(([k, v]) => st.setProperty(k, v + 'px'));
+    if (ripas.children.length !== N) {
+      const meio = (N - 1) / 2, maxd = Math.ceil(meio);
+      ripas.innerHTML = Array.from({ length: N }, (_, i) => { const d = Math.abs(i - meio);
+        return `<div class="ripa" style="--do:${Math.round(d * 55)}ms;--dc:${Math.round((maxd - d) * 45)}ms"><div class="gira"><i class="rf"></i><i class="rb"></i><i class="re"></i><i class="re2"></i></div></div>`; }).join('');
+    }
+    const gap = t2 * 2 + 2, meio2 = (N - 1) / 2;
+    [...ripas.children].forEach((r, i) => { r.style.left = (i * rip) + 'px'; r.style.setProperty('--sx', (i * rip) + 'px');
+      const c0 = i * rip + rip / 2, alvo = i <= meio2 ? gap / 2 + i * gap : dw - gap / 2 - (N - 1 - i) * gap;
+      r.style.setProperty('--tx', (alvo - c0).toFixed(1) + 'px'); });
   }
   medir();
   let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(medir, 80); });
 
-  const ANG = -80;
-  const abrir = () => { porta.style.transition = 'transform 1.7s cubic-bezier(.62,0,.22,1)'; porta.style.transform = `rotateY(${ANG}deg)`; parede.classList.add('aberta'); };
-  const fechar = () => { porta.style.transition = 'transform 1.15s cubic-bezier(.55,0,.35,1)'; porta.style.transform = 'rotateY(0deg)'; parede.classList.remove('aberta'); };
+  const abrir = () => parede.classList.add('aberta');
+  const fechar = () => parede.classList.remove('aberta');
   const legenda = i => { const a = AMBS[i]; if (!a) return; leg.innerHTML = `<b>${a.n}</b><span>${a.d}</span>`; };
 
   let atual = 0, timer = null, rodando = false, visivel = true;
@@ -45,21 +52,21 @@
   async function ciclo() {
     if (rodando) return; rodando = true;
     while (visivel && !document.hidden) {
-      await espera(4200); if (!visivel || document.hidden) break;
+      await espera(4400); if (!visivel || document.hidden) break;
       fechar(); leg.classList.add('troca');
-      await espera(1250);
+      await espera(2000);
       imgs[atual].classList.remove('ativa'); atual = (atual + 1) % imgs.length; imgs[atual].classList.add('ativa');
       legenda(atual); leg.classList.remove('troca');
-      await espera(380); abrir();
-      await espera(1700);
+      await espera(250); abrir();
+      await espera(1600);
     }
     rodando = false;
   }
-  if (calmo) { porta.style.transform = `rotateY(${ANG}deg)`; parede.classList.add('aberta'); led.classList.add('on'); led.style.transform = 'scaleX(1)'; }
+  if (calmo) { parede.classList.add('aberta'); led.classList.add('on'); led.style.transform = 'scaleX(1)'; }
   else {
     setTimeout(() => led.classList.add('on'), 150);
-    setTimeout(abrir, 450);
-    setTimeout(ciclo, 2150);
+    setTimeout(abrir, 500);
+    setTimeout(ciclo, 2000);
     new IntersectionObserver(es => { visivel = es[0].isIntersecting; if (visivel) ciclo(); }).observe(parede);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) ciclo(); });
   }

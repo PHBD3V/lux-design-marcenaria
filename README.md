@@ -2,7 +2,7 @@
 
 Prévia do site da @lux_design_marcenaria (Santa Bárbara d'Oeste/SP). `noindex`.
 
-**Conceito:** a porta pivotante escondida no ripado, assinatura da marcenaria. No hero, um painel ripado de madeira real (tirada de um painel deles) esconde uma porta que gira e mostra ambientes entregues, com uma linha de LED acesa no alto. Mote do próprio cliente: "Do primeiro traço ao último acabamento".
+**Conceito:** o ripado que se abre como veneziana. No hero, um painel ripado de madeira real (tirada de um painel deles) tem uma abertura onde as ripas giram do centro para fora, deslizam e se empilham nas laterais, mostrando o ambiente entregue inteiro; uma linha de LED acesa no alto. Cicla entre 6 ambientes. Mote do próprio cliente: "Do primeiro traço ao último acabamento".
 
 - Paleta: carvão #14110F, creme da marca #F3E6DA, cobre do monograma #D9781F.
 - Fontes: Cinzel (equivalente da romana do "LUX DESIGN") e Archivo, self-hosted.
