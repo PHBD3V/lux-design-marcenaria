@@ -1,0 +1,1 @@
+window.AMB=[{"id":"dyxk81","n":"Cozinha","d":"azul safira e LED"},{"id":"dyxk85","n":"Sala","d":"painel ripado com LED"},{"id":"dvymt1","n":"Consultório","d":"curvas e luz indireta"},{"id":"db6ff1","n":"Bar","d":"cristaleira iluminada"},{"id":"dyia51","n":"Loja","d":"Avanzio, balcões curvos"},{"id":"dzs5s2","n":"Quarto","d":"adolescente, cama com LED"}];
