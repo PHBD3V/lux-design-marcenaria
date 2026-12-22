@@ -4,7 +4,7 @@ Prévia do site da @lux_design_marcenaria (Santa Bárbara d'Oeste/SP). `noindex`
 
 **Conceito:** o ripado que se abre. No hero, um painel ripado de madeira real (tirada de um painel deles) se abre em duas folhas de correr que entram na parede, mostrando o ambiente entregue inteiro; uma linha de LED acesa no alto. Cicla entre 6 ambientes. Mote do próprio cliente: "Do primeiro traço ao último acabamento".
 
-- Paleta: fundo linho liso #EEE8E0 (topo e rodapé em carvão #15120F), texto carvão, creme da marca #F3E6DA, cobre do monograma #D9781F. Sem textura nem granulado.
+- Paleta: carvão #14110F com textura e luzes suaves (sem granulado), creme da marca #F3E6DA, cobre do monograma #D9781F.
 - Fontes: Cinzel (equivalente da romana do "LUX DESIGN") e Archivo, self-hosted.
 - Logo: monograma LD vetorizado do vídeo de abertura deles (`img/ld.svg`).
 - Orçamento: formulário que monta a mensagem e abre `wa.me/5519971582709`.
